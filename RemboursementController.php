@@ -18,8 +18,8 @@ class RemboursementController extends Controller
         $data = $request->validate([
             'facture_id' => 'required|integer|exists:factures,id',
             'assurance_id' => 'nullable|integer|exists:assurances,id',
-            'montant' => 'required|numeric|min:0',
-            'date_remboursement' => 'required|date',
+            'montant_demande' => 'required|numeric|min:0',
+            'montant_rembourse' => 'nullable|numeric|min:0',
             'statut' => 'nullable|string|max:50',
         ]);
 
@@ -36,8 +36,8 @@ class RemboursementController extends Controller
         $data = $request->validate([
             'facture_id' => 'sometimes|required|integer|exists:factures,id',
             'assurance_id' => 'nullable|integer|exists:assurances,id',
-            'montant' => 'sometimes|required|numeric|min:0',
-            'date_remboursement' => 'sometimes|required|date',
+            'montant_demande' => 'sometimes|required|numeric|min:0',
+            'montant_rembourse' => 'nullable|numeric|min:0',
             'statut' => 'nullable|string|max:50',
         ]);
 

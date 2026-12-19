@@ -19,8 +19,6 @@ class MedecinController extends Controller
             'nom' => 'required|string|max:255',
             'prenom' => 'required|string|max:255',
             'specialite' => 'nullable|string|max:255',
-            'telephone' => 'nullable|string|max:50',
-            'email' => 'nullable|email|max:255',
         ]);
 
         return response()->json(Medecin::create($data), 201);
@@ -37,8 +35,6 @@ class MedecinController extends Controller
             'nom' => 'sometimes|required|string|max:255',
             'prenom' => 'sometimes|required|string|max:255',
             'specialite' => 'nullable|string|max:255',
-            'telephone' => 'nullable|string|max:50',
-            'email' => 'nullable|email|max:255',
         ]);
 
         $medecin->update($data);

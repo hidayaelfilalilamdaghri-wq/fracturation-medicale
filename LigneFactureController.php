@@ -20,11 +20,11 @@ class LigneFactureController extends Controller
             'prestation_id' => 'required|integer|exists:prestations,id',
             'quantite' => 'required|integer|min:1',
             'prix_unitaire' => 'required|numeric|min:0',
-            'sous_total' => 'nullable|numeric|min:0',
+            'montant_ligne' => 'nullable|numeric|min:0',
         ]);
 
-        if (!isset($data['sous_total'])) {
-            $data['sous_total'] = $data['quantite'] * $data['prix_unitaire'];
+        if (!isset($data['montant_ligne'])) {
+            $data['montant_ligne'] = $data['quantite'] * $data['prix_unitaire'];
         }
 
         return response()->json(LigneFacture::create($data), 201);
@@ -42,7 +42,7 @@ class LigneFactureController extends Controller
             'prestation_id' => 'sometimes|required|integer|exists:prestations,id',
             'quantite' => 'sometimes|required|integer|min:1',
             'prix_unitaire' => 'sometimes|required|numeric|min:0',
-            'sous_total' => 'nullable|numeric|min:0',
+            'montant_ligne' => 'nullable|numeric|min:0',
         ]);
 
         $ligneFacture->update($data);

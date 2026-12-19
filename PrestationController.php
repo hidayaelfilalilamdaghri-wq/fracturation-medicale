@@ -16,8 +16,8 @@ class PrestationController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'code' => 'nullable|string|max:50',
             'libelle' => 'required|string|max:255',
+            'description' => 'nullable|string',
             'tarif' => 'required|numeric|min:0',
         ]);
 
@@ -32,8 +32,8 @@ class PrestationController extends Controller
     public function update(Request $request, Prestation $prestation)
     {
         $data = $request->validate([
-            'code' => 'nullable|string|max:50',
             'libelle' => 'sometimes|required|string|max:255',
+            'description' => 'nullable|string',
             'tarif' => 'sometimes|required|numeric|min:0',
         ]);
 
